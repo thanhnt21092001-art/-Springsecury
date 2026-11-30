@@ -30,9 +30,21 @@ jobs:
           java-version: '17'
           cache: maven
 
+      - name: Run tests
+        shell: cmd
+        run: .\mvnw.cmd -B test
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-test-results
+          path: demo1/target/surefire-reports/**/*.*
+          if-no-files-found: ignore
+
       - name: Build and install with Maven
         shell: cmd
-        run: .\mvnw.cmd -B clean install
+        run: .\mvnw.cmd -B clean install -DskipTests
 
       - name: Build Docker image
         shell: cmd
